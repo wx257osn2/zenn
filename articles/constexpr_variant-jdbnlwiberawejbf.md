@@ -271,9 +271,9 @@ struct metamorphose_at_copy{
 
 ```cpp
 constexpr metamorphose_at_copy a;
-static_assert(s.copied == false, "");  // コピーされていない
+static_assert(a.copied == false, "");  // コピーされていない
 constexpr auto b = a;
-static_assert(t.copied == true, "");   // コピーされた
+static_assert(b.copied == true, "");   // コピーされた
 ```
 
 さて，この型は非trivialなコピーコンストラクタを持っており，そのためムーヴコンストラクタは削除されています．
