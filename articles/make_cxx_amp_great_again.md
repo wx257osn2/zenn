@@ -159,15 +159,11 @@ MSVCはVC++コンパイラからC++コンパイラになるべくとてつもな
 **Microsoftがサポートしてくれないならこちらでサポートしてしまいましょう**．
 
 
-@[nanoha](https://github.com/tanikaze-project/nanoha)
-
-@[otoha](https://github.com/tanikaze-project/otoha)
-
-nanohaは `clang-cl` ドライバベースのx86_64 Windows向けC++ AMPコンパイラです．
+[nanoha](https://github.com/tanikaze-project/nanoha)は `clang-cl` ドライバベースのx86_64 Windows向けC++ AMPコンパイラです．
 nanohaはC++コードを受け取ると内部でC++ AMPモードのコンパイルパスを起動し，ホスト・デバイス双方のコンパイルを行います．
 デバイスパスはDXBCバックエンドを通ってバイトコードを含む独自形式のイメージを生成し，これをホストパスの生成物である実行形式に含める形です．
 
-otohaはnanohaが出力する独自形式イメージを実行するC++ AMPランタイムです．
+[otoha](https://github.com/tanikaze-project/otoha)はnanohaが出力する独自形式イメージを実行するC++ AMPランタイムです．
 MSVCでもコンパイラであるMSVCとランタイムである `vcamp140.dll` が分かれており，これに倣っています．
 nanohaとotohaの間でやり取りするカーネルイメージは独自形式のものなので，ここはMSVCと互換性はありません(既存のコードはnanohaで再コンパイルが必要です)．
 
