@@ -607,21 +607,22 @@ static constexpr int c(Args&&... args){
 
 calling conventionのレジスタ退避担当に応じてcaller/calleeどっちが対応するとかABIレベルで決まってくれると綺麗で良さそうみたいな素朴な気持ちがあります しらんけど
 
+> コルーチンではコルーチンステートの初期化時にその関数引数をすべて、値の場合は `const` 修飾を無視して、コルーチンステート内にムーブして格納します。このため、事後条件から関数引数を参照することが安全ではなく、禁止されます。
+
+上記の理由から，関数引数が値渡しでない場合，事後条件から参照することは問題なく可能っぽい．[規格上禁止されてるのは非参照引数のみ](https://timsong-cpp.github.io/cppwp/n5050/dcl.fct.def.coroutine#6)に見える
+
+
 > `contract_assert()` にはこれらのような制限がなく（引数の使用もコルーチンステート内の物を参照するので無問題）、コルーチン内部で使用できコルーチンの制御フローの一部としてアサーションを行うことができる
 
 こうなってくると(特に事前条件について) `contract_assert` で書いた方が実は便利だったりするか…？
 
-> 堅牢化モードにおける評価セマンティクスは _enforce/quick enforce_ のどちらかが使用され、非堅牢化モードでは _ignore_ セマンティクスが使用されます（ _observe_ セマンティクスは使用されません）
-
-重箱の隅をつつくと，規格を読む限り非堅牢可モードの実装については[違反したらUBくらいしか言ってない](https://timsong-cpp.github.io/cppwp/n5050/structure.specifications#3.5.2)ので， _ignore_ が使われる保証は必ずしも無さそう(まぁ実態は _ignore_ セマンティクスな気はしますが…UBの一環として$\overset{\scriptsize \text{プロセス}}{\small \text{鼻}}$から$\overset{\scriptsize \text{\textit{observe}セマンティクスに沿った回復処理}}{\small \text{悪魔}}$が出てくる可能性も否定できない)．
-
-> コルーチンではコルーチンステートの初期化時にその関数引数をすべて、値の場合はconst修飾を無視して、コルーチンステート内にムーブして格納します。このため、事後条件から関数引数を参照することが安全ではなく、禁止されます。
-
-上記の理由から，関数引数が値渡しでない場合，事後条件から参照することは問題なく可能っぽい．[規格上禁止されてるのは非参照引数のみ](https://timsong-cpp.github.io/cppwp/n5050/dcl.fct.def.coroutine#6)
-
 > `std::observable()`
 
 `std::observable_checkpoint()` くんに改名したらしい
+
+> 堅牢化モードにおける評価セマンティクスは _enforce/quick enforce_ のどちらかが使用され、非堅牢化モードでは _ignore_ セマンティクスが使用されます（ _observe_ セマンティクスは使用されません）
+
+重箱の隅をつつくと，規格を読む限り非堅牢可モードの実装については[違反したらUBくらいしか言ってない](https://timsong-cpp.github.io/cppwp/n5050/structure.specifications#3.5.2)ので， _ignore_ が使われる保証は必ずしも無さそう(まぁ実態は _ignore_ セマンティクスな気はしますが…UBの一環として$\overset{\scriptsize \text{プロセス}}{\small \text{鼻}}$から$\overset{\scriptsize \text{\textit{observe}セマンティクスに沿った回復処理}}{\small \text{悪魔}}$が出てくる可能性も否定できない)．
 
 > 契約アサーションへのラベル指定機能（P3400R1 Specifying Contract Assertion Properties with Labels）などの機能拡張も検討中です
 
@@ -638,7 +639,7 @@ C++で所謂クラスベースのOOPをやるのはかなり"お作法"を守る
 ## Day24 『[C++20のコルーチンを理解したい](https://qiita.com/tomolatoon/items/eb55f2d534d4869bb63e)』
 
 24日目，C++20コルーチンの話．
-コルーチンは労働で(C++20縛りだったので) `std::generator` を自前実装したのと，[2023年20日目](https://zenn.dev/wx257osn2/articles/try_to_make_a_try-saiudhleghbaowlb)でerror propagation operatorっぽい `co_await` を書いたくらいでしょうか．
+コルーチンは労働で(C++20縛りだったので) `std::generator` 相当を自前実装したのと，[2023年20日目](https://zenn.dev/wx257osn2/articles/try_to_make_a_try-saiudhleghbaowlb)でerror propagation operatorっぽい `co_await` を書いたくらいでしょうか．
 まぁ一応 `co_yield` するやつと `co_await` するやつは書いたことあるということで，コルーチンチョットワカル．
 嘘，なんかコンパイラの挙動が不安定で「なんでこれでSEGVするねん」となるのですが，コンパイラが悪いのか未定義動作踏んでるのかいまいち判然としません．俺たちは雰囲気でコルーチンをやっている．
 
