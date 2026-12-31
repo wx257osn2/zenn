@@ -613,7 +613,7 @@ calling conventionのレジスタ退避担当に応じてcaller/calleeどっち�
 
 > 堅牢化モードにおける評価セマンティクスは _enforce/quick enforce_ のどちらかが使用され、非堅牢化モードでは _ignore_ セマンティクスが使用されます（ _observe_ セマンティクスは使用されません）
 
-重箱の隅をつつくと，規格を読む限り非堅牢可モードの実装については[違反したらUBくらいしか言ってない](https://timsong-cpp.github.io/cppwp/n5050/structure.specifications#3.5.2)ので， _ignore_ が使われる保証は必ずしも無さそう(まぁ実態は _ignore_ セマンティクスな気はしますが…UBの一環として$\overset{\scriptsize \text{プロセス}}{\small \text{鼻}}$から$\overset{\scriptsize \text{observeセマンティクスに沿った回復処理}}{\small \text{悪魔}}$が出てくる可能性も否定できない)．
+重箱の隅をつつくと，規格を読む限り非堅牢可モードの実装については[違反したらUBくらいしか言ってない](https://timsong-cpp.github.io/cppwp/n5050/structure.specifications#3.5.2)ので， _ignore_ が使われる保証は必ずしも無さそう(まぁ実態は _ignore_ セマンティクスな気はしますが…UBの一環として$\overset{\scriptsize \text{プロセス}}{\small \text{鼻}}$から$\overset{\scriptsize \text{\textit{observe}セマンティクスに沿った回復処理}}{\small \text{悪魔}}$が出てくる可能性も否定できない)．
 
 > コルーチンではコルーチンステートの初期化時にその関数引数をすべて、値の場合はconst修飾を無視して、コルーチンステート内にムーブして格納します。このため、事後条件から関数引数を参照することが安全ではなく、禁止されます。
 
