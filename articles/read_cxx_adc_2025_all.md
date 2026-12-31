@@ -425,7 +425,7 @@ flat_mapについては[2021年の8日目](https://flast.hateblo.jp/entry/2021/1
 
 18日目，静的型付きなスクリプト言語AngelScriptに関する記事．
 この手のだとLuaに近いけどもう少しAngel寄りな言語として[Squirrel](http://squirrel-lang.org/)がありますね．
-Squirrelは `std::int64_t` 相当と `float` 相当(C++側で `double` 掃討に切り替え可)で別のprimitive型を持ち，0-originだけど，動的型付けな言語です．
+Squirrelは `std::int64_t` 相当と `float` 相当(C++側で `double` 相当に切り替え可)で別のprimitive型を持ち，0-originだけど，動的型付けな言語です．
 Valveのゲーム作品(というかSourceエンジン)で採用実績があります．
 AngelScriptはそこからさらにC++に寄せた感じに見えます．
 ちなみにどちらも開発が始まりだしたのは2003年頃のようで，普通に切磋琢磨というか採用者の好みが出るタイプのプロダクト同士だったみたいですね．
