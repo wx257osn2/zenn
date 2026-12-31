@@ -29,7 +29,7 @@ published: true
 また，本稿に相当量の技術的話題が含まれることから，Tech記事としています．
 
 :::message
-というわけでこの記事は[C++ Advent Calendar 2023](https://qiita.com/advent-calendar/2024/cxx)の23日目が空いているので1年後に枠に埋めたものです(本来のAdC記事ではない)．
+というわけでこの記事は[C++ Advent Calendar 2023](https://qiita.com/advent-calendar/2023/cxx)の23日目が空いているので1年後に枠に埋めたものです(本来のAdC記事ではない)．
 一応書いておくと22日目は[ラクラムシ(@raclamusi)](https://twitter.com/raclamusi)さんの「[C++ コンパイル時「出力」で画像ファイル生成](https://qiita.com/Raclamusi/items/fd9c5b52c514a6420e2c)」でした．
 :::
 
